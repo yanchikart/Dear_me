@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/assets';
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Feather } from 'lucide-react';
@@ -55,12 +56,11 @@ export function EntryEditor({onSave}:{onSave:(type:EntryType,draft:EntryDraft)=>
       <button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>format('removeFormat')}>Сбросить</button>
       <label>Фон <select value={view.background} onChange={e=>{const background=e.target.value as Presentation['background'];setDrafts(previous=>({...previous,[type]:{...draft,presentation:{...view,background}}}));}}><option value="default">Молочный</option><option value="pink">Розовый</option><option value="pistachio">Фисташковый</option></select></label>
     </div>
-    <fieldset className="sticker-picker"><legend>Стикер для записи</legend><button type="button" aria-pressed={!draft.sticker} onClick={()=>setDrafts(previous=>({...previous,[type]:{...draft,sticker:undefined}}))}>Без стикера</button>{(Object.keys(stickers) as (keyof typeof stickers)[]).map(key=><button type="button" key={key} aria-label={stickers[key].label} aria-pressed={draft.sticker === key} onClick={()=>setDrafts(previous=>({...previous,[type]:{...draft,sticker:key}}))}><img src={stickers[key].src} alt=""/></button>)}</fieldset>
-    <div className={'diary-sheet paper-'+view.background}>{draft.sticker && <img className="entry-sticker" src={stickers[draft.sticker].src} alt={stickers[draft.sticker].label}/>}
+    <fieldset className="sticker-picker"><legend>Стикер для записи</legend><button type="button" aria-pressed={!draft.sticker} onClick={()=>setDrafts(previous=>({...previous,[type]:{...draft,sticker:undefined}}))}>Без стикера</button>{(Object.keys(stickers) as (keyof typeof stickers)[]).map(key=><button type="button" key={key} aria-label={stickers[key].label} aria-pressed={draft.sticker === key} onClick={()=>setDrafts(previous=>({...previous,[type]:{...draft,sticker:key}}))}><img src={assetUrl(stickers[key].src)} alt=""/></button>)}</fieldset>
+    <div className={'diary-sheet paper-'+view.background}>{draft.sticker && <img className="entry-sticker" src={assetUrl(stickers[draft.sticker].src)} alt={stickers[draft.sticker].label}/>}
       {([0,1,2] as const).map(index=><section className="diary-answer" key={index}><label id={`answer-${index}-label`} htmlFor={`answer-${index}`}><span className="question-number">{index+1}</span>{entryTypes[type].questions[index]}</label><Field key={type+index} id={`answer-${index}`} runs={view.answers[index]} onActive={node=>{active.current=node;}} onChange={runs=>update(index,runs)}/></section>)}
       <section className="diary-answer"><label id="free-text-label" htmlFor="free-text"><span className="question-number"><Feather size={20}/></span>Свободная запись</label><Field key={type} id="free-text" runs={view.freeText} onActive={node=>{active.current=node;}} onChange={runs=>update('freeText',runs)}/></section>
     </div>
     {error && <p className="error" role="alert">{error}</p>}<div className="editor-bottom-actions"><Button type="button" variant="secondary" onClick={()=>navigate('/')}>Отмена</Button><Button type="submit">Сохранить</Button></div>
   </form>;
 }
-

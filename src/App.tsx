@@ -1,3 +1,4 @@
+import { assetUrl } from './lib/assets';
 import { migrateLegacy } from './lib/profiles';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom';
@@ -39,7 +40,7 @@ function Home({entries, name}: {entries: Entry[]; name: string}) {
   const latest = entries.find(entry => entry.type === "thoughts");
   return (
     <>
-      <div className="home-greeting"><div><div className="greeting-title"><h1>Привет, {name}!</h1><img src="/images/lily-head.png" alt="" aria-hidden="true"/></div><p>Что хочется запомнить о сегодняшнем дне?</p></div><Button asChild><Link to="/new"><Feather size={20}/>Создать запись</Link></Button></div>
+      <div className="home-greeting"><div><div className="greeting-title"><h1>Привет, {name}!</h1><img src={assetUrl('/images/lily-head.png')} alt="" aria-hidden="true"/></div><p>Что хочется запомнить о сегодняшнем дне?</p></div><Button asChild><Link to="/new"><Feather size={20}/>Создать запись</Link></Button></div>
       <div className="journal-home">
       <section className="journal-section present"><Link className="section-hit" to={latest ? `/entries/${latest.id}` : "/new"} state={{fromHome: true}} aria-label="Открыть настоящее"/>
         <div className="present-intro">
@@ -48,7 +49,7 @@ function Home({entries, name}: {entries: Entry[]; name: string}) {
             <h1>Настоящее</h1>
             
           </div>
-          <div className="notebook" aria-hidden="true"><img className="notebook-cover" src="/images/notebook-closed.png" alt=""/></div><div className="sprig" aria-hidden="true">
+          <div className="notebook" aria-hidden="true"><img className="notebook-cover" src={assetUrl('/images/notebook-closed.png')} alt=""/></div><div className="sprig" aria-hidden="true">
             <span className="sprig-stem"/><span className="sprig-leaf"/><span className="sprig-leaf small"/>
             <span className="sprig-flower">{Array.from({length: 5}, (_, index) => <i key={index}/>)}</span>
           </div>
@@ -63,7 +64,7 @@ function Home({entries, name}: {entries: Entry[]; name: string}) {
         <p className="section-caption">Вдохновение для дней, которые ещё впереди.</p>
         <Mosaic preview/>
       </section>
-      <section className="journal-section past"><Link className="section-hit" to="/archive" aria-label="Открыть архив"/><img className="envelope-image" src="/images/envelope.png" alt="" aria-hidden="true"/>
+      <section className="journal-section past"><Link className="section-hit" to="/archive" aria-label="Открыть архив"/><img className="envelope-image" src={assetUrl('/images/envelope.png')} alt="" aria-hidden="true"/>
         <div className="section-heading">
           <div><span className="eyebrow">Прошлое</span><h2>Из прошлого</h2></div>
           
@@ -137,7 +138,7 @@ function EntryView({entries}: {entries: Entry[]}) {
       {entry ? (
         <Card className={`full-entry paper-${!('text' in entry) && ['pink','pistachio'].includes(entry.presentation?.background ?? '') ? entry.presentation?.background : 'default'}`}>
           <EntryMeta entry={entry}/>
-          {!('text' in entry) && entry.sticker && Object.hasOwn(stickers, entry.sticker) && <img className="entry-sticker" src={stickers[entry.sticker].src} alt={stickers[entry.sticker].label}/>}
+          {!('text' in entry) && entry.sticker && Object.hasOwn(stickers, entry.sticker) && <img className="entry-sticker" src={assetUrl(stickers[entry.sticker].src)} alt={stickers[entry.sticker].label}/>}
           <h1 className="sr-only">{entryTypes[entry.type].label}</h1>
           {'text' in entry ? <p className="entry-text">{entry.text}</p> : (
             <div className="entry-answers">
@@ -169,7 +170,7 @@ function AppContent() {
   function authenticate(enter: boolean) {
     const next = {version: 1, name: enter ? name.trim() : session?.name, isLoggedIn: enter};
     if (enter && !next.name) { setSessionError('Введи своё имя.'); return; }
-    try { migrateLegacy(next.name); localStorage.setItem('dear-me.session.v1', JSON.stringify(next)); window.location.assign('/'); }
+    try { migrateLegacy(next.name); localStorage.setItem('dear-me.session.v1', JSON.stringify(next)); window.location.assign(import.meta.env.BASE_URL); }
     catch { setSessionError('Не удалось сохранить вход. Проверь доступ к хранилищу браузера.'); }
   }
   const [initial] = useState(() => {
@@ -220,4 +221,3 @@ function AppContent() {
 }
 
 export default function App() { return <WishProvider><AppContent/></WishProvider>; }
-

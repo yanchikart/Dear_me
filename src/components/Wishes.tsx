@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/assets';
 import { photoData } from '../lib/photo';
 import { userKey } from '../lib/profiles';
 import { createContext, useContext, useState, type ReactNode, type FormEvent } from 'react';
@@ -59,7 +60,7 @@ function useWishes() {
 function WishImage({wish}: {wish: Wish}) {
   const [failed, setFailed] = useState(false);
   return wish.image && !failed
-    ? <img key={wish.image} src={wish.image} alt="" onError={() => setFailed(true)}/>
+    ? <img key={wish.image} src={assetUrl(wish.image)} alt="" onError={() => setFailed(true)}/>
     : <div className="wish-placeholder"><Leaf size={32} aria-hidden="true"/></div>;
 }
 
@@ -132,7 +133,7 @@ function WishForm({creating}: {creating: boolean}) {
     <Link className="back" to="/future" aria-label="К желаниям"><ArrowLeft size={22}/></Link>
     <div className="page-heading"><h1>{creating ? 'Новое желание' : existing?.title}</h1></div>
     <form onSubmit={submit}>
-      {image && <img className="wish-photo" src={image} alt="Фото-ассоциация желания"/>}
+      {image && <img className="wish-photo" src={assetUrl(image)} alt="Фото-ассоциация желания"/>}
       <label className="wish-label" htmlFor="wish-title">Название желания</label>
       <input className="wish-input" id="wish-title" value={title} onChange={event => {setTitle(event.target.value); setSaved(false);}}/>
       <label className="wish-label" htmlFor="wish-photo">Добавить или заменить фото</label>

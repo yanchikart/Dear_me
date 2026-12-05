@@ -1,0 +1,33 @@
+node_modules/
+dist/
+.pnpm-store/
+*.local
+
+# Environment secrets (keep the public example)
+.env
+.env.*
+!.env.example
+
+# Logs and temporary output
+*.log
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local editor and operating system files
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local assignment documents, backups and visual references
+# Only root images are excluded; public/images remains included.
+/*.zip
+/*.docx
+/*.jpg
+/*.jpeg
+/*.png
+/Рефлексия.txt
+/REFLECTION_DRAFT.txt
+/FINAL_CHECK.txt
+/STATUS_IDZ1.txt

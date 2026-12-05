@@ -268,7 +268,7 @@ footer { padding-block: 32px; font-size: .8125rem; color: var(--muted); }
 }
 #free-text { min-height: 120px; }
 .form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
-.error { margin-top: 12px; color: var(--error); font-size: .875rem; }
+.error { margin: 16px 0; padding: 14px 18px; color: #842334; background: #fff0f2; border: 2px solid #b64860; border-radius: 12px; font-size: 1rem; font-weight: 700; line-height: 1.5; }
 .storage-error { padding: 16px; border: 1px solid var(--error); border-radius: 16px; background: var(--surface); }
 .success { max-width: 640px; margin: 0 auto 18px; padding: 10px 16px; border-radius: 16px; background: #edf0df; font-size: .875rem; }
 
